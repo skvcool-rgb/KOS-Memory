@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kos-memory"
+version = "3.0.0b1"
+description = "Persistent, isolated, hybrid-retrieval memory backup layer for agentic LLM workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "KOS-Memory contributors"}
+]
+keywords = [
+    "claude-code", "agent-memory", "rag", "hybrid-retrieval",
+    "bm25", "sbert", "cross-encoder", "graph-retrieval"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "sentence-transformers>=2.7.0",
+    "faiss-cpu>=1.7.4",
+    "numpy>=1.24.0",
+    "tenacity>=8.0.0",
+]
+
+[project.optional-dependencies]
+graph = []    # kos_rust via separate installer (not on PyPI yet)
+contextual = ["anthropic>=0.40.0", "python-dotenv>=1.0.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/skvcool-rgb/KOS-Memory"
+Repository = "https://github.com/skvcool-rgb/KOS-Memory"
+Issues = "https://github.com/skvcool-rgb/KOS-Memory/issues"
+
+[project.scripts]
+kos-ml-service = "kos_memory.ml_service:run"
+kos-query      = "cli.query:main"
+kos-ingest     = "cli.ingest:main"
+kos-peek       = "cli.peek:main"
+kos-import     = "cli.import_:main"
+
+[tool.setuptools.packages.find]
+include = ["kos_memory*", "cli*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.eggs/
+*.egg-info/
+build/
+dist/
+
+# kos-memory runtime state (NEVER commit a project's brain)
+.kos-memory/
+.cache/
+.cache.preserved-*/
+tmp_*/
+*.backup-*/
+
+# Benchmark outputs (results differ per machine)
+benchmark/*_result*.json
+benchmark/recovery_report.json
+
+# Environment
+.env
+.env.local
+*.env
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.log.*
+
+# ML model cache (keep out — too big, fetch on install)
+.cache/huggingface/
+models/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/

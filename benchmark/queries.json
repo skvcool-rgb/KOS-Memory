@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "description": "15-query benchmark scaffold. expected_chunk_ids filled after Sprint 2 ingests real data.",
+  "strata": {
+    "keyword_exact": "BM25 should dominate. Exact terms, error codes, variable names.",
+    "semantic_paraphrase": "Dense SBERT should dominate. Synonyms, rephrasings.",
+    "workflow_graph": "Graph activation should dominate. Personal habits, multi-hop paths."
+  },
+  "queries": [
+    {
+      "id": "kw-01",
+      "stratum": "keyword_exact",
+      "query": "my-app engine revision 00076",
+      "expected_chunk_ids": [],
+      "expected_contains": ["00076", "engine"],
+      "notes": "Exact revision identifier"
+    },
+    {
+      "id": "kw-02",
+      "stratum": "keyword_exact",
+      "query": "SECURITY DEFINER RPC validate-api-key",
+      "expected_chunk_ids": [],
+      "expected_contains": ["validate-api-key", "SECURITY DEFINER"],
+      "notes": "Exact function + keyword"
+    },
+    {
+      "id": "kw-03",
+      "stratum": "keyword_exact",
+      "query": "cargo-chef 2m44s build",
+      "expected_chunk_ids": [],
+      "expected_contains": ["cargo-chef", "2m44s"],
+      "notes": "Exact build receipt"
+    },
+    {
+      "id": "kw-04",
+      "stratum": "keyword_exact",
+      "query": "Ed25519 keypair browser extension",
+      "expected_chunk_ids": [],
+      "expected_contains": ["Ed25519", "browser"],
+      "notes": "Exact crypto + surface"
+    },
+    {
+      "id": "kw-05",
+      "stratum": "keyword_exact",
+      "query": "agent_devices table schema",
+      "expected_chunk_ids": [],
+      "expected_contains": ["agent_devices"],
+      "notes": "Exact table name"
+    },
+    {
+      "id": "sem-01",
+      "stratum": "semantic_paraphrase",
+      "query": "how did I speed up the build process",
+      "expected_chunk_ids": [],
+      "expected_contains": ["cargo-chef", "build"],
+      "notes": "Paraphrase: 'speed up build' → cargo-chef cache"
+    },
+    {
+      "id": "sem-02",
+      "stratum": "semantic_paraphrase",
+      "query": "what protects against prompt injection attacks",
+      "expected_chunk_ids": [],
+      "expected_contains": ["injection", "watchlist"],
+      "notes": "Paraphrase: 'prompt injection' → indirect injection watchlist"
+    },
+    {
+      "id": "sem-03",
+      "stratum": "semantic_paraphrase",
+      "query": "making the api calls survive outages",
+      "expected_chunk_ids": [],
+      "expected_contains": ["fail", "daemon", "cache"],
+      "notes": "Paraphrase: 'survive outages' → fail-safe daemon cache"
+    },
+    {
+      "id": "sem-04",
+      "stratum": "semantic_paraphrase",
+      "query": "login without storing passwords",
+      "expected_chunk_ids": [],
+      "expected_contains": ["Ed25519", "signature"],
+      "notes": "Paraphrase: 'without passwords' → Ed25519 signature auth"
+    },
+    {
+      "id": "sem-05",
+      "stratum": "semantic_paraphrase",
+      "query": "deterministic security not probabilistic",
+      "expected_chunk_ids": [],
+      "expected_contains": ["deterministic", "regex"],
+      "notes": "Paraphrase: deterministic engine design"
+    },
+    {
+      "id": "wf-01",
+      "stratum": "workflow_graph",
+      "query": "what did I ship today",
+      "expected_chunk_ids": [],
+      "expected_contains": ["v0.7.0", "shipped"],
+      "notes": "Temporal + action pattern"
+    },
+    {
+      "id": "wf-02",
+      "stratum": "workflow_graph",
+      "query": "my plan for next session",
+      "expected_chunk_ids": [],
+      "expected_contains": ["installer", "split"],
+      "notes": "Workflow: 'next session' → v0.7.1 plan, two-installer split"
+    },
+    {
+      "id": "wf-03",
+      "stratum": "workflow_graph",
+      "query": "what tests prove the system works",
+      "expected_chunk_ids": [],
+      "expected_contains": ["107", "cargo"],
+      "notes": "Multi-hop: 'tests' → cargo + adversarial harness"
+    },
+    {
+      "id": "wf-04",
+      "stratum": "workflow_graph",
+      "query": "how I deploy to production",
+      "expected_chunk_ids": [],
+      "expected_contains": ["Cloud Run", "gcloud"],
+      "notes": "Multi-hop: deploy → Cloud Build → Cloud Run"
+    },
+    {
+      "id": "wf-05",
+      "stratum": "workflow_graph",
+      "query": "why did I reject the old auth",
+      "expected_chunk_ids": [],
+      "expected_contains": ["anon", "RLS", "hardcode"],
+      "notes": "Causal: rejecting old auth → hardcode retirement, RLS"
+    }
+  ]
+}
